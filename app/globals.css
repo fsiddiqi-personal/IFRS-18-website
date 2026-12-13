@@ -1,0 +1,340 @@
+/*
+  ============================================================
+  COLOUR THEME  —  change the site's colours here, and only here.
+  ============================================================
+  Every page uses these named colours. Change a value below,
+  save the file, and the whole site updates.
+  Colours are written as "hex codes" (# followed by 6 characters).
+  You can pick new ones with any online "colour picker".
+*/
+:root {
+  --brand: #0b5d3b;            /* main colour: header bar, headings, buttons */
+  --brand-dark: #07432a;       /* darker shade: links you hover over, borders */
+  --on-brand: #ffffff;         /* text that sits on top of the main colour */
+  --background: #ffffff;       /* page background */
+  --text: #1c2420;             /* normal body text */
+  --muted-text: #4f5d56;       /* smaller, less important text */
+  --card-background: #f3f8f5;  /* background of boxes / cards */
+  --accent-light: #dcefe4;     /* light green highlight (e.g. ticked tasks) */
+  --border: #c9dbd1;           /* thin lines around boxes */
+}
+
+/* ============================================================
+   LAYOUT AND TEXT  —  sizes and spacing (no colours below
+   except the named ones above).
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  /* Uses the fonts already on the reader's phone or computer. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--brand);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 2rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 0.75rem 1rem;
+}
+
+.site-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.site-title {
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--on-brand);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  color: var(--on-brand);
+  text-decoration: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.site-nav a:hover {
+  color: var(--on-brand);
+  border-color: var(--on-brand);
+}
+
+/* The link for the page you are on */
+.site-nav a.active {
+  background: var(--on-brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ---------- Main content ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+.intro {
+  font-size: 1.05rem;
+}
+
+.muted {
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+
+/* ---------- Cards (boxes) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* one column on phones */
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr; /* two columns on wider screens */
+  }
+}
+
+/*
+  Tiles are hexagons: flat top and bottom, pointed left and right ends.
+  --hex-point is how far the points stick out. Make it bigger for
+  sharper points, or smaller for a squarer tile.
+*/
+.card {
+  --hex-point: 1.4rem;
+  background: var(--accent-light);
+  padding: 1.1rem calc(var(--hex-point) + 0.9rem); /* keeps text clear of the slanted edges */
+  clip-path: polygon(
+    var(--hex-point) 0,
+    calc(100% - var(--hex-point)) 0,
+    100% 50%,
+    calc(100% - var(--hex-point)) 100%,
+    var(--hex-point) 100%,
+    0 50%
+  );
+}
+
+.card p {
+  margin: 0.3rem 0;
+}
+
+.card-label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted-text);
+}
+
+.card-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* Small "Source" link under each fact */
+.source-link {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.source-link a {
+  color: var(--muted-text);
+}
+
+/* ---------- Numbered list of changes ---------- */
+.change-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.change-number {
+  display: inline-block;
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: 50%;
+  width: 1.8rem;
+  height: 1.8rem;
+  text-align: center;
+  line-height: 1.8rem;
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+/* ---------- Form controls ---------- */
+label {
+  font-weight: 600;
+}
+
+select {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 2px solid var(--brand);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--text);
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0.35rem;
+}
+
+button {
+  font: inherit;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--brand-dark);
+}
+
+.notice {
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Checklist ---------- */
+.progress {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin: 0.5rem 0 1rem;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.checklist-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.checklist-item.done {
+  background: var(--accent-light);
+  border-color: var(--brand);
+}
+
+.checklist-item input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  accent-color: var(--brand);
+}
+
+/* ---------- Sources list ---------- */
+.sources {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.sources ol {
+  padding-left: 1.2rem;
+}
+
+.sources li {
+  margin-bottom: 0.4rem;
+  word-break: break-word;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--brand-dark);
+  color: var(--on-brand);
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  max-width: 900px;
+  margin: 0 auto;
+}

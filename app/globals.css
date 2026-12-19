@@ -6,17 +6,23 @@
   save the file, and the whole site updates.
   Colours are written as "hex codes" (# followed by 6 characters).
   You can pick new ones with any online "colour picker".
+
+  The look is a professional-network style: warm grey page,
+  white panels with soft borders, and one blue accent.
 */
 :root {
-  --brand: #0b5d3b;            /* main colour: header bar, headings, buttons */
-  --brand-dark: #07432a;       /* darker shade: links you hover over, borders */
+  --brand: #0a66c2;            /* main colour: links, buttons, the logo badge */
+  --brand-dark: #004182;       /* darker shade: buttons and links you hover over */
   --on-brand: #ffffff;         /* text that sits on top of the main colour */
-  --background: #ffffff;       /* page background */
-  --text: #1c2420;             /* normal body text */
-  --muted-text: #4f5d56;       /* smaller, less important text */
-  --card-background: #f3f8f5;  /* background of boxes / cards */
-  --accent-light: #dcefe4;     /* light green highlight (e.g. ticked tasks) */
-  --border: #c9dbd1;           /* thin lines around boxes */
+  --background: #f4f2ee;       /* page background (behind the white panels) */
+  --surface: #ffffff;          /* the white panels and the top bar */
+  --text: #191919;             /* normal body text and headings */
+  --muted-text: #666666;       /* smaller, less important text */
+  --card-background: #ffffff;  /* background of boxes / cards */
+  --accent-light: #e8f3ff;     /* light blue highlight (e.g. ticked tasks) */
+  --border: #e0dfdc;           /* thin lines around boxes */
+  --hover: #f3f2f0;            /* background when you point at a menu item */
+  --banner: #a0b4b7;           /* the strip across the top of the side card */
 }
 
 /* ============================================================
@@ -38,9 +44,10 @@ body {
   background: var(--background);
   color: var(--text);
   /* Uses the fonts already on the reader's phone or computer. */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -48,111 +55,269 @@ body {
 
 a {
   color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 a:hover {
   color: var(--brand-dark);
+  text-decoration: underline;
 }
 
 h1,
 h2,
 h3 {
-  color: var(--brand);
+  color: var(--text);
   line-height: 1.25;
 }
 
 h1 {
-  font-size: 1.8rem;
-  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
 }
 
 h2 {
-  font-size: 1.3rem;
-  margin: 2rem 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.75rem;
 }
 
 h3 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
   margin: 0 0 0.4rem;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Top bar ---------- */
 .site-header {
-  background: var(--brand);
-  color: var(--on-brand);
-  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .site-header-inner {
-  max-width: 900px;
+  max-width: 1128px;
   margin: 0 auto;
+  padding: 0 1rem;
+  min-height: 52px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 1rem;
 }
 
 .site-title {
-  color: var(--on-brand);
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1rem;
 }
 
 .site-title:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The small blue square with "18" in it */
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--brand);
   color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1rem;
 }
 
 .site-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+  align-self: stretch;
 }
 
+/* Each menu item: an icon above a short label */
 .site-nav a {
-  color: var(--on-brand);
-  text-decoration: none;
-  padding: 0.4rem 0.7rem;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  padding: 0.3rem 0.6rem 0;
+  color: var(--muted-text);
+  font-weight: 400;
+  font-size: 0.78rem;
+  border-bottom: 2px solid transparent;
 }
 
 .site-nav a:hover {
-  color: var(--on-brand);
-  border-color: var(--on-brand);
+  color: var(--text);
+  text-decoration: none;
 }
 
-/* The link for the page you are on */
+.site-nav svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* The link for the page you are on: dark, with a line underneath */
 .site-nav a.active {
-  background: var(--on-brand);
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+/* On narrow phones, hide the "IFRS 18 Ready" words and squeeze the menu */
+@media (max-width: 560px) {
+  .site-title-text {
+    display: none;
+  }
+
+  .site-nav a {
+    min-width: 0;
+    padding: 0.3rem 0.5rem 0;
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- Page frame: side card + main panel ---------- */
+.page-shell {
+  flex: 1;
+  width: 100%;
+  max-width: 1128px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr; /* one column on phones */
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .page-shell {
+    grid-template-columns: 225px 1fr; /* side card on the left on wider screens */
+  }
+}
+
+/* The white panel every page sits in */
+main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+/* ---------- Side card (like a profile card) ---------- */
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Hidden on phones and tablets so the page content comes first */
+@media (max-width: 899px) {
+  .side-card {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .side-card {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+.side-card-banner {
+  height: 56px;
+  background: var(--banner);
+}
+
+.side-card-badge {
+  width: 72px;
+  height: 72px;
+  margin: -36px auto 0.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-card-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0.75rem;
+}
+
+.side-card-tagline {
+  color: var(--muted-text);
+  font-size: 0.8rem;
+  margin: 0.25rem 0.75rem 1rem;
+}
+
+.side-card-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+.side-card-stats li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted-text);
+}
+
+.side-card-stats strong {
   color: var(--brand);
   font-weight: 600;
 }
 
-/* ---------- Main content ---------- */
-main {
-  flex: 1;
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 2.5rem;
+.side-card-link {
+  display: block;
+  padding: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
 }
 
+.side-card-link:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+
+/* ---------- Text helpers ---------- */
 .intro {
-  font-size: 1.05rem;
+  font-size: 1rem;
+  color: var(--muted-text);
 }
 
 .muted {
   color: var(--muted-text);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 /* ---------- Cards (boxes) ---------- */
 .card-grid {
   display: grid;
   grid-template-columns: 1fr; /* one column on phones */
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
@@ -164,9 +329,13 @@ main {
 .card {
   background: var(--card-background);
   border: 1px solid var(--border);
-  border-left: 5px solid var(--brand);
   border-radius: 8px;
   padding: 1rem 1.1rem;
+  transition: box-shadow 0.15s;
+}
+
+.card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .card p {
@@ -174,22 +343,20 @@ main {
 }
 
 .card-label {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--muted-text);
 }
 
 .card-value {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--brand);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 /* Small "Source" link under each fact */
 .source-link {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--muted-text);
 }
 
@@ -203,19 +370,20 @@ main {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .change-number {
   display: inline-block;
-  background: var(--brand);
-  color: var(--on-brand);
+  background: var(--accent-light);
+  color: var(--brand);
   border-radius: 50%;
   width: 1.8rem;
   height: 1.8rem;
   text-align: center;
   line-height: 1.8rem;
   font-weight: 700;
+  font-size: 0.9rem;
   margin-right: 0.5rem;
 }
 
@@ -226,23 +394,30 @@ label {
 
 select {
   font: inherit;
-  padding: 0.5rem 0.6rem;
-  border: 2px solid var(--brand);
-  border-radius: 6px;
-  background: var(--background);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--muted-text);
+  border-radius: 4px;
+  background: var(--surface);
   color: var(--text);
   width: 100%;
   max-width: 320px;
   margin-top: 0.35rem;
 }
 
+select:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 0;
+}
+
+/* Rounded "pill" buttons */
 button {
   font: inherit;
+  font-weight: 600;
   background: var(--brand);
   color: var(--on-brand);
   border: none;
-  border-radius: 6px;
-  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
   cursor: pointer;
 }
 
@@ -251,8 +426,7 @@ button:hover {
 }
 
 .notice {
-  background: var(--card-background);
-  border: 1px solid var(--border);
+  background: var(--background);
   border-radius: 8px;
   padding: 0.75rem 1rem;
   margin-top: 1.5rem;
@@ -260,8 +434,8 @@ button:hover {
 
 /* ---------- Checklist ---------- */
 .progress {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--brand);
   margin: 0.5rem 0 1rem;
 }
@@ -271,7 +445,7 @@ button:hover {
   padding: 0;
   margin: 0 0 1.25rem;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .checklist-item {
@@ -286,24 +460,29 @@ button:hover {
   cursor: pointer;
 }
 
+.checklist-item:hover {
+  background: var(--hover);
+}
+
 .checklist-item.done {
   background: var(--accent-light);
   border-color: var(--brand);
 }
 
 .checklist-item input {
-  width: 1.3rem;
-  height: 1.3rem;
-  margin-top: 0.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
   flex-shrink: 0;
   accent-color: var(--brand);
 }
 
 /* ---------- Sources list ---------- */
 .sources {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   border-top: 1px solid var(--border);
   padding-top: 1rem;
+  font-size: 0.88rem;
 }
 
 .sources ol {
@@ -317,13 +496,13 @@ button:hover {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--brand-dark);
-  color: var(--on-brand);
-  padding: 1rem;
-  font-size: 0.9rem;
+  color: var(--muted-text);
+  padding: 0 1rem 2rem;
+  font-size: 0.78rem;
+  text-align: center;
 }
 
 .site-footer p {
-  max-width: 900px;
+  max-width: 640px;
   margin: 0 auto;
 }

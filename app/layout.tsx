@@ -1,7 +1,9 @@
-// The frame around every page: header at the top, footer at the bottom.
+// The frame around every page: header at the top, side card on the left,
+// the page itself in a white panel, footer at the bottom.
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SideCard from "@/components/SideCard";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,7 +17,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <Header />
-        <main>{children}</main>
+        <div className="page-shell">
+          <SideCard />
+          <main>{children}</main>
+        </div>
         <Footer />
       </body>
     </html>

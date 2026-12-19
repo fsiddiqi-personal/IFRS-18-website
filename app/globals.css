@@ -161,23 +161,12 @@ main {
   }
 }
 
-/*
-  Tiles are hexagons: flat top and bottom, pointed left and right ends.
-  --hex-point is how far the points stick out. Make it bigger for
-  sharper points, or smaller for a squarer tile.
-*/
 .card {
-  --hex-point: 1.4rem;
-  background: var(--accent-light);
-  padding: 1.1rem calc(var(--hex-point) + 0.9rem); /* keeps text clear of the slanted edges */
-  clip-path: polygon(
-    var(--hex-point) 0,
-    calc(100% - var(--hex-point)) 0,
-    100% 50%,
-    calc(100% - var(--hex-point)) 100%,
-    var(--hex-point) 100%,
-    0 50%
-  );
+  background: var(--card-background);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--brand);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
 }
 
 .card p {
